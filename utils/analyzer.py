@@ -76,7 +76,6 @@ def __check_link(
 
 def run_pipeline(link_batches: tuple[list[list[str]], ...], timeout: int) -> None:
     last_idx: int = len(link_batches)
-    idx: int = 0
 
     clean_results_directory()
     clean_logs_directory()
@@ -85,19 +84,16 @@ def run_pipeline(link_batches: tuple[list[list[str]], ...], timeout: int) -> Non
     mkdir("results/social")
     mkdir("results/top")
 
-    for category_batches in link_batches:
+    for batch_idx, category_batches in enumerate(link_batches, start=1):
         for batch in category_batches:
-            logger.info(f"\nProcessing: {idx + 1}/{last_idx} batch")
+            logger.info(f"\nProcessing: {batch_idx}/{last_idx} batch")
             sleep(1)
 
             # process batch with multiprocessing
             results = threading.process_batch(
                 target_func=__check_link,
                 batch=batch,
-                # idx == 1 means government associated sites
-                # idx == 2 means social list sites
-                # idx == 3 means top-100 sites
-                batch_idx=idx + 1,
+                batch_idx=batch_idx,
                 total_batch=last_idx,
                 timeout=timeout,
             )
@@ -109,4 +105,3 @@ def run_pipeline(link_batches: tuple[list[list[str]], ...], timeout: int) -> Non
                     future.get()
                 except Exception as e:
                     logger.error(f"Error: {e}")
-        idx += 1
