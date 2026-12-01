@@ -1,15 +1,20 @@
+from __future__ import annotations
+
 import multiprocessing as mp
-from typing import Callable
+from multiprocessing.pool import AsyncResult
+from typing import Callable, TypeVar
+
+_T = TypeVar("_T")
 
 
 def process_batch(
-    target_func: Callable,
+    target_func: Callable[[str, int, list[str], int, int, int], _T],
     batch: list[str],
     batch_idx: int,
     total_batch: int,
     timeout: int,
-) -> list:
-    results: list = []
+) -> list[AsyncResult[_T]]:
+    results: list[AsyncResult[_T]] = []
     THREAD_MULTIPLIER: int = 8
     with mp.Pool(mp.cpu_count() * THREAD_MULTIPLIER) as pool:
         for i, link in enumerate(batch):

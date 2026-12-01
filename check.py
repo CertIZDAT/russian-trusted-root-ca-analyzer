@@ -7,8 +7,15 @@ from utils import logger as main_logger
 from utils.common import archive_results
 from utils.logger import logger
 
-db_name: str = ""
-is_dataset_updated: bool = False
+
+class _Arguments(argparse.Namespace):
+    timeout: int
+    name: str
+    updated: bool
+
+
+def _parse_updated(value: str) -> bool:
+    return value in ("True", "true")
 
 
 def main() -> None:
@@ -35,24 +42,20 @@ def main() -> None:
     parser.add_argument(
         "--updated",
         default=False,
+        type=_parse_updated,
         help="Flag signalling that the dataset has been updated.",
     )
-    args = parser.parse_args()
+    args = _Arguments()
+    parser.parse_args(namespace=args)
 
     # Get values for all args
-    timeout: int = int(args.timeout)
-    if args.timeout <= 0:
+    timeout = args.timeout
+    if timeout <= 0:
         logger.warning(f"WARN: provided timeout – {timeout} lees or equals to zero")
         sleep(3)
         timeout = 30
 
-    global db_name
-    db_name = args.name
-
-    global is_dataset_updated
-    is_dataset_updated = args.updated
-
-    link_batches: tuple = (
+    link_batches = (
         common.read_links("dataset/government_domains.txt"),
         common.read_links("dataset/social.txt"),
         common.read_links("dataset/top-100.txt"),
@@ -61,11 +64,9 @@ def main() -> None:
     analyzer.run_pipeline(link_batches=link_batches, timeout=timeout)
 
     # Save results to sqlite database
-    db.create_db_with_name(db_name)
-    db.save_res_to_db(
-        db_name=db_name, timeout=timeout, is_new_dataset=is_dataset_updated
-    )
-    logger.info(f"Results successfully saved to db: {db_name}")
+    db.create_db_with_name(args.name)
+    db.save_res_to_db(db_name=args.name, timeout=timeout, is_new_dataset=args.updated)
+    logger.info(f"Results successfully saved to db: {args.name}")
 
 
 if __name__ == "__main__":

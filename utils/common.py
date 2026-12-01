@@ -79,7 +79,7 @@ def archive_results(save_logs: bool = False) -> None:
     )
 
 
-def clean_logs_directory():
+def clean_logs_directory() -> None:
     if path.exists("logs"):
         for content in os.listdir("logs"):
             content_path = path.join("logs", content)
@@ -89,7 +89,7 @@ def clean_logs_directory():
                 rmtree(content_path, ignore_errors=True)
 
 
-def clean_results_directory():
+def clean_results_directory() -> None:
     if path.exists("results"):
         for content in listdir("results/"):
             content_path = path.join("results/", content)

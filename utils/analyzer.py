@@ -11,7 +11,7 @@ from utils.common import clean_logs_directory, clean_results_directory
 from utils.logger import logger
 
 
-def __get_root_cert(link: str, timeout: int):
+def __get_root_cert(link: str, timeout: int) -> str:
     logger.debug(f"Getting root cert for link: {link} with timeout: {timeout}")
     parsed_url = urlparse(link)
     hostname = parsed_url.netloc
@@ -31,12 +31,13 @@ def __check_link(
     logger.debug(
         f"Checking link: {source_link}, index: {index}, batch_idx: {batch_idx}, total_batch: {total_batch}, timeout: {timeout}"
     )
+    sub_path: str
     if batch_idx == 1:
-        sub_path: str = path.join("results/", "government")
+        sub_path = path.join("results/", "government")
     elif batch_idx == 2:
-        sub_path: str = path.join("results/", "social")
+        sub_path = path.join("results/", "social")
     elif batch_idx == 3:
-        sub_path: str = path.join("results/", "top")
+        sub_path = path.join("results/", "top")
     else:
         logger.error(f"FATAL batch_idx error! idx = {batch_idx}")
         exit(1)
@@ -57,12 +58,13 @@ def __check_link(
 
     issuer = __get_root_cert(link, timeout=timeout)
 
+    file_name: str
     if any(cert in issuer for cert in UNTRUSTED_CERTS):
-        file_name: str = trusted_ca_path
+        file_name = trusted_ca_path
     elif any(cert in issuer for cert in SELF_SIGNED_CERTS):
-        file_name: str = self_sign_path
+        file_name = self_sign_path
     else:
-        file_name: str = other_ssl_path
+        file_name = other_ssl_path
 
     logger.info(
         f"TO: {timeout}, B: {batch_idx}/{total_batch}, {index}/{len(website_links)} – {link} – {issuer}\n"
@@ -72,7 +74,7 @@ def __check_link(
     return
 
 
-def run_pipeline(link_batches: tuple, timeout: int) -> None:
+def run_pipeline(link_batches: tuple[list[list[str]], ...], timeout: int) -> None:
     last_idx: int = len(link_batches)
     idx: int = 0
 
@@ -83,15 +85,15 @@ def run_pipeline(link_batches: tuple, timeout: int) -> None:
     mkdir("results/social")
     mkdir("results/top")
 
-    for tup in link_batches:
-        for _, content in enumerate(tup):
+    for category_batches in link_batches:
+        for batch in category_batches:
             logger.info(f"\nProcessing: {idx + 1}/{last_idx} batch")
             sleep(1)
 
             # process batch with multiprocessing
-            results: list = threading.process_batch(
+            results = threading.process_batch(
                 target_func=__check_link,
-                batch=content,
+                batch=batch,
                 # idx == 1 means government associated sites
                 # idx == 2 means social list sites
                 # idx == 3 means top-100 sites
@@ -104,7 +106,7 @@ def run_pipeline(link_batches: tuple, timeout: int) -> None:
             for future in results:
                 try:
                     # get result of task (not used in this case)
-                    _ = future.get()
+                    future.get()
                 except Exception as e:
                     logger.error(f"Error: {e}")
         idx += 1

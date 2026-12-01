@@ -64,17 +64,15 @@ def save_res_to_db(db_name: str, timeout: int, is_new_dataset: bool = False) -> 
     dataset_folder: str = "dataset"
 
     categories: list[str] = ["government", "social", "top"]
-    entries: list = [[] for _ in range(3)]
+    entries: list[tuple[list[str], list[str], list[str]]] = []
 
-    for i, category in enumerate(categories):
+    for category in categories:
         ca_path: str = path.join(res_folder, category, ca_file)
         ss_path: str = path.join(res_folder, category, self_sign_file)
         ssl_path: str = path.join(res_folder, category, other_ssl_err_file)
 
-        entries[i] = (
-            __read_entries(ca_path),
-            __read_entries(ss_path),
-            __read_entries(ssl_path),
+        entries.append(
+            (__read_entries(ca_path), __read_entries(ss_path), __read_entries(ssl_path))
         )
 
     #                          ↓ ca entries            ↓ self-signed entries   ↓ other ssl entries
@@ -121,7 +119,7 @@ def save_res_to_db(db_name: str, timeout: int, is_new_dataset: bool = False) -> 
                 top_entries[0],
                 top_entries[1],
                 top_entries[2],
-                int(is_new_dataset == "True" or is_new_dataset == "true"),
+                int(is_new_dataset),
             ),
         )
         connection.commit()
