@@ -63,6 +63,17 @@ SELF_SIGNED_CERTS: list[str] = [
     "ca-8347055488260305674",
     "Tver City",
     "ics-default",
+    "Bitrix R&D",
+    "ics-gui",
+    "ach",
+    "Default Company Ltd",
+    "Simferopol",
+    "Тюмень",
+    "gjiproxy@websrv4.gov45.ru",
+    "Yoshkar",
+    "avtodor@kurganobl.ru",
+    "Crimea",
+    "Chita",
 ]
 
 # 'XX' and 'No-Sni' looks like a self-signed ones, by the way.
