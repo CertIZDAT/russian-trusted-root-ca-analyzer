@@ -3,13 +3,12 @@ import os
 import zipfile
 from os import listdir, mkdir, path, remove
 from shutil import rmtree
-from typing import List
 
 
 def read_links(filename: str) -> list[list[str]]:
     MAX_BATCH_SIZE: int = 4000
     with open(filename) as f:
-        website_links: List[str] = f.readlines()
+        website_links: list[str] = f.readlines()
 
     link_groups: list[list[str]] = []
     current_group: list[str] = []

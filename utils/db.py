@@ -1,6 +1,5 @@
 import sqlite3
 from os import path
-from typing import List
 
 from utils.common import get_lines_count_in
 from utils.logger import logger
@@ -134,7 +133,7 @@ def save_res_to_db(db_name: str, timeout: int, is_new_dataset: bool = False) -> 
         connection.close()
 
 
-def __read_entries(file_path: str) -> List[str]:
+def __read_entries(file_path: str) -> list[str]:
     try:
         with open(file_path) as f:
             return [line.strip() for line in f.readlines()]

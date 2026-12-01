@@ -2,7 +2,7 @@ import sys
 
 # Check if the correct number of arguments were provided
 if len(sys.argv) != 3:
-    print('Usage: python deduplicate.py input_file output_file')
+    print("Usage: python deduplicate.py input_file output_file")
     sys.exit()
 
 # Get the input and output file names from the command line arguments
@@ -18,10 +18,9 @@ with open(input_file_name) as input_file:
 unique_links: set[str] = set(links)
 
 # Open the output file for writing
-with open(output_file_name, 'w') as output_file:
+with open(output_file_name, "w") as output_file:
     # Write the unique links to the output file, one per line
     for link in unique_links:
         output_file.write(link)
 
-print(
-    f'Deduplication of the {input_file_name} completed successfully')
+print(f"Deduplication of the {input_file_name} completed successfully")
