@@ -20,7 +20,6 @@ unique_links: set[str] = set(links)
 # Open the output file for writing
 with open(output_file_name, "w") as output_file:
     # Write the unique links to the output file, one per line
-    for link in unique_links:
-        output_file.write(link)
+    output_file.writelines(unique_links)
 
 print(f"Deduplication of the {input_file_name} completed successfully")
