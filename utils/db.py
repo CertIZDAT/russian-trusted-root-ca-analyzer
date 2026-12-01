@@ -134,7 +134,7 @@ def save_res_to_db(db_name: str, timeout: int, is_new_dataset: bool = False) -> 
 def __read_entries(file_path: str) -> list[str]:
     try:
         with open(file_path) as f:
-            return [line.strip() for line in f.readlines()]
+            return [line.strip() for line in f]
     except FileNotFoundError:
         logger.warning(f"No such file or directory: {file_path}")
         return []

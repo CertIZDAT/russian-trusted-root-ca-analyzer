@@ -63,6 +63,6 @@ logger.addHandler(console_handler)
 sys.stdout = __StdoutToLogger(logger)
 
 
-def signal_handler(sig: int, _: Optional[FrameType]) -> NoReturn:
+def signal_handler(sig: int, _: FrameType | None) -> NoReturn:
     logger.warning("Signal %s received, exiting...", sig)
     sys.exit(0)
