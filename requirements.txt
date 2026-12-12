@@ -2,7 +2,7 @@ certifi==2026.11.20
 cffi==2.1.1
 charset-normalizer==3.5.3
 cryptography==51.0.1
-idna==3.21
+idna==3.22
 ndg-httpsclient==0.5.1
 pyasn1==0.6.5
 pyOpenSSL==26.5.1
