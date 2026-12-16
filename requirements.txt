@@ -6,8 +6,8 @@ idna==3.22
 ndg-httpsclient==0.5.1
 pyasn1==0.6.5
 pyOpenSSL==26.5.1
-types-cffi==2.1.0.20261122
+types-cffi==2.1.0.20261216
 types-pyOpenSSL==24.1.0.20240722
 types-setuptools==84.2.0.20261204
 typing_extensions==4.16.0
-urllib3==2.8.0
+urllib3==2.8.1
